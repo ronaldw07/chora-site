@@ -7,6 +7,7 @@ const ROWS_BEFORE_SHOW_MORE = 5;
 
 /// One line per version line. A group without one just shows its updates.
 const GROUP_SUMMARIES = {
+  "0.11": "Live Google Calendar: changes from your phone in seconds, moves on Google in about a second, Google's calendar colors, and a warning when your Mac stops saving changes.",
   "0.10": "Up to five timers at once, stopwatch laps, an adjustable close delay, and a visualizer that follows you across output devices.",
   "0.9": "4 Days, Week and Month views with the weather, search, custom repeats and reminders, copy and paste, keyboard shortcuts, Google invites, Meet links and colors, and Google Tasks you can edit.",
   "0.8": "The app is now Chora, with a new icon, updates install on their own, calendar changes can be undone, the day can run top to bottom, and you can add an event by dragging or typing.",

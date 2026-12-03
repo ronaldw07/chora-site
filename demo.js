@@ -585,7 +585,7 @@ function setUpCalendar(story) {
   const trackLength = () => (vertical ? (CAL_SPAN / 60) * V_HOUR : TRACK_WIDTH);
   const viewLength = () => (vertical ? viewport.clientHeight : viewport.clientWidth);
 
-  // Hour labels and lines, the dimmed past, and the red now line, laid out
+  // Hour labels and lines, and the red now line, laid out
   // across or down depending on the view.
   function drawGrid() {
     track.querySelectorAll(".grid").forEach((node) => node.remove());
@@ -607,17 +607,14 @@ function setUpCalendar(story) {
       }
       grid.push(label, line);
     }
-    const past = el("span", "grid past");
     const nowLine = el("span", "grid now-line");
     const now = minutesToPt(CAL_NOW);
     if (vertical) {
-      past.style.cssText = `top:0;left:${GUTTER}px;right:0;height:${now}px`;
       nowLine.style.cssText = `top:${now - 0.75}px;left:${GUTTER}px;right:0;width:auto;height:1.5px`;
     } else {
-      past.style.width = `${now}px`;
       nowLine.style.left = `${now - 0.75}px`;
     }
-    grid.push(past, nowLine);
+    grid.push(nowLine);
     track.prepend(...grid);
   }
 
