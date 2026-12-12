@@ -38,7 +38,7 @@
 
   <main class="legal-page">
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective 5 December 2026</p>
+    <p class="updated">Effective 11 December 2026</p>
 
     <section>
       <h2>The short version</h2>
@@ -80,7 +80,7 @@
       <p>These stay on your Mac. They are never uploaded by Chora.</p>
       <ul>
         <li><strong>Settings.</strong> Your preferences, such as your last tab, timer lengths and appearance, are stored in Chora's preferences file.</li>
-        <li><strong>Clipboard history.</strong> Chora saves your last 50 copied items, including copied images, in its Application Support folder so they survive a restart. Copies that password managers and other apps mark as private, such as a copied password, are never saved.</li>
+        <li><strong>Clipboard history.</strong> Chora saves your last 50 copied items, including copied images, in its Application Support folder so they survive a restart. You can turn this off in Settings › General, and then nothing you copy is saved. Copies that password managers and other apps mark as private, such as a copied password, are never saved.</li>
         <li><strong>Shelf.</strong> Files you drop on the notch are kept as references (macOS bookmarks) to the original files, not copies. Chora only shares a shelf file when you choose a destination from the macOS share menu, such as AirDrop or Mail. The destination you pick handles it from there.</li>
         <li><strong>Album art cache.</strong> Artwork is cached on disk so it doesn't have to be downloaded again.</li>
         <li><strong>Task times.</strong> If you give a Google task a time in Chora, that time is saved in Chora's preferences file on your Mac. Google Tasks only keeps a task's day, so the time is never sent to Google.</li>
@@ -103,7 +103,7 @@
       <p>If you turn off the live music visualizer, Chora shows a small animation in its place, downloaded from LottieFiles. If you add a custom animation from a web address, it's downloaded from that address.</p>
 
       <h3>Weather: Open-Meteo</h3>
-      <p>While the Calendar tab is showing, at most every 30 minutes, Chora sends your approximate location (latitude and longitude rounded to three decimal places) to <a href="https://open-meteo.com">api.open-meteo.com</a>, a free public weather service, and gets back the forecast. Nothing else is sent, and no account is involved.</p>
+      <p>While the Calendar tab is showing, at most every 30 minutes, Chora sends your approximate location (latitude and longitude rounded to two decimal places, about a kilometer) to <a href="https://open-meteo.com">api.open-meteo.com</a>, a free public weather service, and gets back the forecast. Nothing else is sent, and no account is involved.</p>
 
       <h3>Updates: GitHub</h3>
       <p>About every 10 minutes, Chora checks for a new version by downloading a small update feed from GitHub (raw.githubusercontent.com). When you install an update, it downloads the app from GitHub Releases. These requests identify the app and its version, as every app update request does. Chora does not send a system profile (hardware or usage details) with update checks. Every update is cryptographically signed, and Chora refuses any update without a valid signature. You can turn off automatic checks in Settings.</p>
@@ -151,7 +151,7 @@
       <ul>
         <li>Turn off any permission in System Settings → Privacy &amp; Security.</li>
         <li>Turn off lyrics or automatic update checks in Chora's settings.</li>
-        <li>Delete single items from the clipboard history, or clear it all.</li>
+        <li>Turn clipboard history off in Settings › General, delete single items from it, or clear it all.</li>
         <li>Disconnect Google by choosing Sign out in Chora's settings.</li>
         <li>Remove everything by quitting Chora and deleting the app. Its saved data lives in <code>~/Library/Application Support</code> and <code>~/Library/Preferences</code> under the app's name, and you can delete it there too.</li>
       </ul>
