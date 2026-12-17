@@ -483,6 +483,7 @@ pre {
 .legal-page p, .legal-page li { color: #3d382f; }
 .legal-page li { margin: 8px 0; }
 .legal-page strong { color: var(--ink); font-weight: 600; }
+.legal-page code { overflow-wrap: anywhere; }
 
 @media (max-width: 900px) {
   :root { --gutter: 0px; }
