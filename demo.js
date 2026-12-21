@@ -4,7 +4,7 @@
 
 const SCENE_COUNT = 7;
 const NAV_HEIGHT = 72;
-/// ⌥1–⌥5 pick the app's five tabs: Home, Shelf, Clipboard, Timer, Calendar.
+/// 1–5 pick the app's five tabs: Home, Shelf, Clipboard, Timer, Calendar.
 const TAB_SCENES = [0, 3, 4, 5, 6];
 
 // Calendar: the app's timeline is 96pt per hour with 24pt rows.
@@ -263,9 +263,12 @@ function startDemo(story) {
     goTo(current === target ? 0 : target);
   }));
 
-  // ⌥1–⌥5, the same shortcuts as the app. Instant, never animated.
+  // 1–5, the same shortcuts as the app. Instant, never animated. Not while
+  // typing an event's name, and not with a modifier held.
   addEventListener("keydown", (event) => {
-    const match = event.altKey && /^Digit([1-5])$/.exec(event.code);
+    const typing = event.target.closest?.("input, textarea, [contenteditable]");
+    const held = event.altKey || event.metaKey || event.ctrlKey || event.shiftKey;
+    const match = !typing && !held && /^Digit([1-5])$/.exec(event.code);
     const rect = story.getBoundingClientRect();
     if (!match || !desktop.matches || rect.bottom < 0 || rect.top > innerHeight) return;
     event.preventDefault();
