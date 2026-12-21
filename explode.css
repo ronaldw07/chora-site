@@ -1,0 +1,66 @@
+/* The exploded notch. Without script the still screenshot inside it shows. */
+
+.explode { position: relative; margin: 32px 0 0; }
+.explode.ready { --full: 640px; height: var(--stage, var(--full)); }
+.explode-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 760px;
+  height: 236px;
+  transform-style: preserve-3d;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.layer { position: absolute; will-change: transform; }
+.layer-screen {
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 60% 70% at 15% 120%, rgba(98, 70, 190, 0.8), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 88% 110%, rgba(20, 130, 190, 0.75), transparent 70%),
+    linear-gradient(#11141d, #0a0c12);
+}
+.layer-screen .menubar { height: 22px; line-height: 22px; font-size: 10px; }
+.layer-screen .menubar b { color: #f2eee6; }
+/* Every piece sits on its own black plate. Whole, the plates melt into the
+   notch; apart, a hairline shows each one's edge. */
+.layer-shell, .layer-player, .layer-volume, .layer-tabs { background: #000; }
+.layer-shell { border-radius: 0 0 26px 26px; }
+.layer-player, .layer-volume { border-radius: 18px; }
+.layer-tabs { border-radius: 0 0 14px 14px; }
+.layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-out);
+}
+.apart .layer::after { opacity: 1; }
+.layer-player { padding: 2px 4px 4px 8px; box-sizing: border-box; }
+.layer-volume { padding: 0 10px 0 7px; box-sizing: border-box; }
+.layer-tabs .tab-pill { left: 0 !important; width: 37px !important; }
+
+.explode-labels { margin: 0; padding: 0; list-style: none; }
+.explode-labels b { display: block; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.05; color: var(--ink); }
+.explode-labels span { font-size: 14px; line-height: 1.35; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .explode-labels li { position: absolute; left: 0; top: 0; width: 0; opacity: 0; pointer-events: none; }
+  /* The line from the layer's edge to its label */
+  .explode-labels li::before { content: ""; position: absolute; left: 8px; top: 0; width: calc(var(--line) - 18px); height: 1px; background: var(--accent); }
+  .explode-labels b, .explode-labels span { position: absolute; left: var(--line); width: 200px; }
+  .explode-labels b { top: -14px; }
+  .explode-labels span { top: 13px; }
+}
+
+@media (max-width: 899px) {
+  .explode.ready { height: auto; padding-top: calc(var(--stage, 0px) + 28px); }
+  .explode-labels li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .explode-labels b { white-space: nowrap; }
+  .explode-labels span { text-align: right; }
+}

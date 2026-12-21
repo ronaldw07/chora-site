@@ -26,6 +26,7 @@
   <link rel="preload" href="fonts/InstrumentSerif-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="explode.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -51,7 +52,9 @@
           <p class="req">Free · macOS 14 or later · Apple silicon</p>
         </div>
       </div>
-      <img class="hero-shot" src="shots/music.png" alt="Chora open in the notch, playing music with album art and controls" width="1440" height="512">
+      <div class="explode" data-explode>
+        <img class="hero-shot" src="shots/music.png" alt="Chora open in the notch, playing music with album art and controls" width="1440" height="512">
+      </div>
       <ol class="steps">
         <li>Open <strong>Chora.dmg</strong> and drag Chora into Applications.</li>
         <li>Open Chora. When macOS says it can't check it, click <strong>Done</strong>.</li>
@@ -308,5 +311,6 @@
   <script src="changelog.js"></script>
   <script src="reveal.js"></script>
   <script src="demo.js"></script>
+  <script src="explode.js"></script>
 </body>
 </html>
