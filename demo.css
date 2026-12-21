@@ -13,7 +13,7 @@
 :root { --mac-accent: #0a84ff; --mac-fill: rgba(255, 255, 255, 0.1); --mac-gray: #8e8e93; }
 
 /* Scrolling through the section steps through the scenes. */
-.story { --pin: calc(min(54vh, 480px) + 196px); position: relative; height: calc(var(--pin) + 420vh); }
+.story { --pin: calc(min(54vh, 480px) + 196px); position: relative; height: calc(var(--pin) + 210vh); }
 .story-pin {
   position: sticky;
   top: 72px;
