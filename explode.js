@@ -22,6 +22,7 @@ const TURN = -20;        // degrees, turned to the left
 const LAYER_GAP = 96;    // points between layers when fully apart
 const WIDE_LABELS = 250; // px kept free on the right for the labels
 const MAX_SCALE = 1.36;
+const KEEP_DATA = ["i", "musicShuffle", "musicRepeat"];
 const VIZ_STILL = [0.55, 0.95, 0.4, 0.75];
 const toRad = (degrees) => (degrees * Math.PI) / 180;
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -36,8 +37,10 @@ function copyOf(selector) {
   const copy = document.querySelector(`[data-story] ${selector}`).cloneNode(true);
   [copy, ...copy.querySelectorAll("*")].forEach((node) => {
     ["role", "tabindex", "aria-label"].forEach((name) => node.removeAttribute(name));
-    // data-i stays: the icon sizes hang off it.
-    Object.keys(node.dataset).filter((key) => key !== "i").forEach((key) => { delete node.dataset[key]; });
+    // Kept: data-i (icon sizes hang off it) and the shuffle and repeat
+    // markers (they dim those two buttons). The demo only looks these up
+    // inside itself, so the copies can't be mistaken for it.
+    Object.keys(node.dataset).filter((key) => !KEEP_DATA.includes(key)).forEach((key) => { delete node.dataset[key]; });
   });
   copy.classList.remove("slot-panel");
   return copy;
