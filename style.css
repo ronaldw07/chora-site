@@ -309,6 +309,22 @@ pre {
 .testimonial blockquote { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; }
 .testimonial figcaption { margin-top: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
 
+/* On wide screens the note and the quote sit side by side, so the section
+   doesn't leave the right half of the page empty. */
+@media (min-width: 901px) {
+  .about.section {
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+  .about.section > :not(.section-head) { margin-left: 0; }
+  .about .section-head { grid-column: 1 / -1; }
+  .about .maker-photo { grid-column: 2; }
+  .about .maker { grid-column: 2; max-width: 28ch; }
+  .about .testimonial { grid-column: 3; grid-row: 3; margin-top: 10px; }
+}
+
 /* Coming soon and Contact: ruled lists, not cards. */
 
 .soon, .contact { border-top: 1px solid var(--ink); }
